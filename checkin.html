@@ -294,7 +294,7 @@ function plannedQty(q, day){
   if(q && typeof q==='object'){ const v=q[day||S.day]; return v==null ? (q.rest||0) : v; }
   return q||0;
 }
-function optItems(opt){ return opt.items || (opt.food ? [{food:opt.food, qty:opt.qty}] : []); }
+function optItems(opt){ return (opt.items || (opt.food ? [{food:opt.food, qty:opt.qty}] : [])).map(it=>({...it, qty:plannedQty(it.qty)})); }
 function unitOf(food){ return ML.includes(food) ? 'ml' : CAPS.includes(food) ? 'caps' : 'g'; }
 function shortName(food){ const f=FOODS[food]; return f ? f.name.split(' — ')[0].replace(/\s*\([^)]*\)/g,'').trim() : food; }
 function Z(){ return {kcal:0,protein:0,carbs:0,fat:0,fiber:0,water:0}; }
@@ -544,7 +544,7 @@ function updateLive(){
       ${macroCard('Carbs', r1(d.carbs), t.carbs, cP, statusFor(cP,'carbs'), 'g')}
       ${macroCard('Fat', r1(d.fat), t.fat, fP, statusFor(fP,'fat'), 'g')}
     </div>
-    <div class="subtotals"><span>Fiber <b>${r1(d.fiber)}g</b> / 30g</span><span>Water <b>${r1(d.water/1000)}L</b> / 3L</span><span>Ticked <b>${p.done}</b> of ${p.total}</span></div>
+    <div class="subtotals"><span>Fiber <b>${r1(d.fiber)}g</b> / 30g</span><span>Water <b>${r1(d.water/1000)}L</b> / ${t.water}L</span><span>Ticked <b>${p.done}</b> of ${p.total}</span></div>
     <p class="muted-note">Menu items only. What you write in the notes gets counted in Claude's report.</p>`;
   document.querySelectorAll('[data-mk]').forEach(el=>{ const k=el.dataset.mk;
     el.innerHTML = `<b>${fmtInt(mealReported(k).kcal)}</b> / ${fmtInt(mealPlanned(k).kcal)} kcal`; });

@@ -208,7 +208,7 @@ function itemFiber(item){
 // ---- 32-nutrient table ----
 const NUTRIENT_DEFS = [
   {n:1,  name:'Protein',       unit:'g',  target:145,  impact:'Muscle loss, weakness', special:'protein'},
-  {n:2,  name:'Water',         unit:'L',  target:3,    impact:'Dehydration, fatigue', special:'water'},
+  {n:2,  name:'Water',         unit:'L',               impact:'Dehydration, fatigue', special:'water'},
   {n:3,  name:'Fiber',         unit:'g',  target:30,   impact:'Constipation, gut issues', special:'fiber'},
   {n:4,  name:'Omega-3',       unit:'g',  target:1.6,  impact:'Inflammation, poor recovery'},
   {n:5,  name:'Vitamin D',     unit:'µg', target:15,   impact:'Bone weakness, low mood'},
@@ -316,10 +316,10 @@ function renderFullTable(dayTotal, proteinPct){
       status = statusFor(proteinPct, 'protein');
       coverage = `${fmt1(dayTotal.protein)}g / ${MENU.targets[state.day].protein}g (${Math.round(proteinPct)}%)`;
     } else if(def.special==='water'){
-      const waterL = waterMl/1000;
-      const pct = waterL/def.target*100;
+      const waterL = waterMl/1000, waterTarget = MENU.targets[state.day].water;
+      const pct = waterL/waterTarget*100;
       status = microStatus(pct);
-      coverage = `${fmt1(waterL)}L / ${def.target}L (${Math.round(pct)}%)`;
+      coverage = `${fmt1(waterL)}L / ${waterTarget}L (${Math.round(pct)}%)`;
     } else if(def.special==='fiber'){
       const pct = fiberG/def.target*100;
       status = microStatus(pct);
@@ -548,9 +548,8 @@ function announceImpact(before, after){
   });
   // fiber uses its own g-based total, not the mg-equivalent map
   pushDelta('Fiber', before.micros.fiberG/30*100, after.micros.fiberG/30*100, fmt1(after.micros.fiberG), 'g', 30);
-  // water is counted in litres against its own 3L row
-  const waterDef = NUTRIENT_DEFS.find(d=>d.special==='water');
-  if(waterDef) pushDelta('Water', before.micros.waterMl/10/waterDef.target, after.micros.waterMl/10/waterDef.target, fmt1(after.micros.waterMl/1000), 'L', waterDef.target, false);
+  // water is counted in litres against the day type's own water target
+  pushDelta('Water', before.micros.waterMl/10/target.water, after.micros.waterMl/10/target.water, fmt1(after.micros.waterMl/1000), 'L', target.water, false);
 
   // colour changes first, then the biggest moves
   microDeltas.sort((x,y)=>(y.crossed-x.crossed) || (Math.abs(y.ppDelta)-Math.abs(x.ppDelta)));
