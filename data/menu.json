@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": "2026-11-20",
+    "updated": "2026-12-08",
     "note": "Standard menu — one CORE eaten identically every day (= the Rest day), plus an EARNED BLOCK added only after the activity actually happened. Protein and fat stay the same across all three modes; only carbs move, and every mode runs the same ~300 kcal deficit. Lunch comes with a small starch (rice, or bread on days you accept bread twice). Kefta is counted as 80/20 and cooks the vegetables in its own fat; chicken brings its own 10g of oil. Coffee is unsweetened and the tea takes ½ tsp of sugar. All salt is iodized: about ½ tsp (3g) a day for cooking and the table. Breakfast can be eggs with oats, bread and a whey shake, or protein pancakes sized to the same macros. The whey is Nutrabolics Hydropure, weighed in grams: 32g at breakfast (about 1 scoop) and 48g in the evening (about 1⅓ scoops)."
   },
   "targets": {
@@ -9,6 +9,7 @@
       "protein": 145,
       "carbs": 130,
       "fat": 85,
+      "water": 1.5,
       "label": "Rest",
       "icon": "🛋️",
       "desc": "Desk day, no structured movement",
@@ -19,6 +20,7 @@
       "protein": 145,
       "carbs": 175,
       "fat": 85,
+      "water": 1.5,
       "label": "Move",
       "icon": "🚶",
       "desc": "45–60 min walk (~6,000 steps)",
@@ -29,6 +31,7 @@
       "protein": 145,
       "carbs": 270,
       "fat": 85,
+      "water": 2,
       "label": "Training",
       "icon": "⚽",
       "desc": "Football or workout",
@@ -41,27 +44,43 @@
       "choices": [
         {
           "id": "water",
-          "label": "Water (3L)",
+          "label": "Water",
           "options": [
             {
               "label": "Sidi Ali",
               "food": "water-sidi-ali",
-              "qty": 3000
+              "qty": {
+                "rest": 1500,
+                "move": 1500,
+                "training": 2000
+              }
             },
             {
               "label": "Ciel",
               "food": "water-ciel",
-              "qty": 3000
+              "qty": {
+                "rest": 1500,
+                "move": 1500,
+                "training": 2000
+              }
             },
             {
               "label": "Ghayt",
               "food": "water-ghayt",
-              "qty": 3000
+              "qty": {
+                "rest": 1500,
+                "move": 1500,
+                "training": 2000
+              }
             },
             {
               "label": "Aquafina",
               "food": "water-aquafina",
-              "qty": 3000
+              "qty": {
+                "rest": 1500,
+                "move": 1500,
+                "training": 2000
+              }
             },
             {
               "label": "Nothing (skip)",
